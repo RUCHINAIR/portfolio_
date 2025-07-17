@@ -1132,8 +1132,6 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 80vh; /* to help with vertical centering */
-    text-align: center;
   }
   
   .contact-section .section-badge {
