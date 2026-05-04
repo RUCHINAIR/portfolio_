@@ -63,8 +63,11 @@
     --black: #000000;
   }
   
-  /* Container */
+  /* Container — column so section header stacks above content (row was causing overlap) */
   .container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 1rem;
@@ -194,6 +197,13 @@
     display: flex;
   }
   
+  @media (min-width: 768px) {
+    .mobile-nav,
+    .mobile-nav.active {
+      display: none;
+    }
+  }
+  
   .nav-link.mobile {
     text-align: left;
     padding: 0.75rem 0;
@@ -243,7 +253,7 @@
   .hero-content {
     position: relative;
     z-index: 10;
-    display: grid;
+    display: flex;
     gap: 3rem;
     align-items: center;
     width: 100%;
@@ -264,7 +274,7 @@
   }
   
   .status-badge {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 0.5rem;
     padding: 0.5rem 1rem;
@@ -394,7 +404,7 @@
   
   /* Buttons */
   .btn {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
@@ -500,7 +510,7 @@
   
   /* Badges */
   .badge {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     padding: 0.25rem 0.75rem;
     font-size: 0.75rem;
@@ -543,7 +553,7 @@
   }
   
   .section-badge {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 0.5rem;
     padding: 0.5rem 1rem;
@@ -589,28 +599,49 @@
     color: var(--accent-700);
   }
   
+  /* 2×2 grid on large screens: each row shares one height (journey | achievements, goals | love) */
   .about-content {
     display: grid;
-    gap: 3rem;
-    align-items: start;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: stretch;
   }
   
   @media (min-width: 1024px) {
     .about-content {
       grid-template-columns: 1fr 1fr;
+      column-gap: 3rem;
+      row-gap: 2rem;
     }
-  }
   
-  .about-text {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
+    .about-content > .about-section-item {
+      height: 100%;
+      min-height: 0;
+    }
+  
+    .about-content > .card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 0;
+    }
+  
+    .about-content > .card .card-content {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+    }
+  
+    .about-content > .interests-card .interests-list {
+      flex: 1;
+    }
   }
   
   .about-section-item {
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    min-width: 0;
   }
   
   .about-subtitle {
@@ -630,12 +661,6 @@
   .about-paragraph {
     color: var(--slate-600);
     line-height: 1.7;
-  }
-  
-  .about-cards {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
   }
   
   .achievements-card {
@@ -876,18 +901,14 @@
   
   .projects-grid {
     display: grid;
+    grid-template-columns: 1fr;
     gap: 2rem;
+    align-items: stretch;
   }
   
   @media (min-width: 768px) {
     .projects-grid {
       grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  
-  @media (min-width: 1024px) {
-    .projects-grid {
-      grid-template-columns: repeat(3, 1fr);
     }
   }
   
@@ -923,6 +944,9 @@
   
   .project-header {
     background: var(--slate-50);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
   }
   
   .project-card.featured .project-header {
@@ -979,13 +1003,34 @@
   
   .skills-content {
     display: grid;
-    gap: 3rem;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: stretch;
   }
   
   @media (min-width: 768px) {
     .skills-content {
       grid-template-columns: 1fr 1fr;
+      gap: 3rem;
     }
+  
+    .technical-skills,
+    .core-competencies {
+      height: 100%;
+    }
+  
+    .skills-list,
+    .competencies-grid {
+      flex: 1;
+      min-height: 0;
+    }
+  }
+  
+  .technical-skills,
+  .core-competencies {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
   }
   
   .skills-subtitle {
@@ -1012,17 +1057,24 @@
   .skill-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
+    gap: 0.5rem;
   }
   
   .skill-name {
     font-weight: 500;
     color: var(--slate-900);
+    flex: 1;
+    min-width: 0;
+    line-height: 1.35;
+    font-size: 0.9375rem;
   }
   
   .skill-percentage {
     font-weight: 500;
     color: var(--slate-600);
+    flex-shrink: 0;
+    white-space: nowrap;
   }
   
   .skill-bar {
@@ -1042,16 +1094,30 @@
   }
   
   .competencies-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    display: flex;
+    flex-direction: column;
     gap: 1rem;
+    width: 100%;
   }
   
   .competency-card {
-    padding: 1.5rem;
-    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    text-align: left;
     border-radius: 0.75rem;
     transition: all 0.3s ease;
+  }
+  
+  .competency-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
   }
   
   .competency-card:hover {
@@ -1082,11 +1148,12 @@
   .competency-icon {
     width: 3rem;
     height: 3rem;
-    margin: 0 auto 0.5rem;
+    margin: 0;
     border-radius: 0.5rem;
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
   }
   
   .frontend .competency-icon {
@@ -1109,6 +1176,46 @@
     color: var(--white);
   }
   
+  .qa .competency-icon {
+    background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+    color: var(--white);
+  }
+  
+  .api .competency-icon {
+    background: linear-gradient(135deg, var(--accent-500), var(--accent-600));
+    color: var(--white);
+  }
+  
+  .monitoring .competency-icon {
+    background: linear-gradient(135deg, var(--secondary-500), var(--secondary-600));
+    color: var(--white);
+  }
+  
+  .db .competency-icon {
+    background: linear-gradient(135deg, var(--primary-400), var(--accent-500));
+    color: var(--white);
+  }
+  
+  .competency-card.qa {
+    background: linear-gradient(135deg, var(--white), var(--primary-50));
+    border: 1px solid var(--primary-100);
+  }
+  
+  .competency-card.api {
+    background: linear-gradient(135deg, var(--white), var(--accent-50));
+    border: 1px solid var(--accent-100);
+  }
+  
+  .competency-card.monitoring {
+    background: linear-gradient(135deg, var(--white), var(--secondary-50));
+    border: 1px solid var(--secondary-100);
+  }
+  
+  .competency-card.db {
+    background: linear-gradient(135deg, var(--white), var(--primary-50));
+    border: 1px solid var(--primary-100);
+  }
+  
   .competency-icon svg {
     width: 1.5rem;
     height: 1.5rem;
@@ -1123,6 +1230,51 @@
   .competency-description {
     font-size: 0.875rem;
     color: var(--slate-600);
+  }
+  
+  /* Core competencies: balanced sizing (readable, proportionate to technical skills) */
+  .core-competencies .competencies-grid {
+    gap: 0.85rem;
+  }
+  
+  .core-competencies .competency-card {
+    padding: 0.8rem 1rem;
+    gap: 0.85rem;
+    border-radius: 0.65rem;
+    align-items: flex-start;
+  }
+  
+  .core-competencies .competency-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.45rem;
+  }
+  
+  .core-competencies .competency-icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  
+  .core-competencies .competency-body {
+    gap: 0.3rem;
+  }
+  
+  .core-competencies .competency-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0;
+    line-height: 1.35;
+  }
+  
+  .core-competencies .competency-description {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+  
+  .core-competencies .competency-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px -6px rgba(0, 0, 0, 0.12);
   }
   
   /* Contact Section */
@@ -1141,19 +1293,24 @@
   
   .contact-content {
     display: flex;
-    gap: 3rem;
-  }
-  
-  @media (min-width: 1024px) {
-    .contact-content {
-      grid-template-columns: 1fr 1fr;
-    }
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
   }
   
   .contact-info {
     display: flex;
     flex-direction: column;
     gap: 2rem;
+    width: 100%;
+    max-width: 28rem;
+    margin: 0 auto;
+    align-items: stretch;
+  }
+  
+  .contact-details,
+  .resume-download {
+    text-align: center;
   }
   
   .contact-subtitle {
@@ -1256,61 +1413,9 @@
     color: var(--secondary-700);
   }
   
-  .contact-form-card {
-    border: 1px solid var(--primary-100);
-  }
-  
-  .contact-form-card .card-header {
-    background: linear-gradient(135deg, var(--primary-50), var(--accent-50));
-  }
-  
-  .contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-  
-  .form-row {
-    display: grid;
-    gap: 1rem;
-  }
-  
-  @media (min-width: 640px) {
-    .form-row {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  
-  .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-  
-  .form-label {
-    font-weight: 500;
-    color: var(--slate-700);
-  }
-  
-  .form-input,
-  .form-textarea {
-    padding: 0.75rem;
-    border: 1px solid var(--slate-300);
-    border-radius: 0.375rem;
-    font-size: 1rem;
-    transition: all 0.3s ease;
-  }
-  
-  .form-input:focus,
-  .form-textarea:focus {
-    outline: none;
-    border-color: var(--primary-500);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-  }
-  
-  .form-textarea {
-    resize: vertical;
-    min-height: 120px;
+  .resume-download .btn {
+    width: 100%;
+    justify-content: center;
   }
   
   /* Footer */
@@ -1387,9 +1492,6 @@
       font-size: 1.75rem;
     }
   
-    .competencies-grid {
-      grid-template-columns: 1fr;
-    }
   }
   
   /* Smooth scrolling for older browsers */
@@ -1409,9 +1511,8 @@
   /* Print styles */
   @media print {
     .navbar,
-    .hero-decoration,
-    .contact-form-container {
-      display: none;
+    .hero-decoration {
+      display: flex;
     }
   
     body {
